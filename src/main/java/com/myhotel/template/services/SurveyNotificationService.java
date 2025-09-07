@@ -2,6 +2,9 @@ package com.myhotel.template.services;
 import com.myhotel.template.models.MessageResult;
 import org.springframework.stereotype.Service;
 
+import java.util.Collections;
+import java.util.List;
+
 @Service
 public class SurveyNotificationService {
 
@@ -19,5 +22,9 @@ public class SurveyNotificationService {
         String subject = "Thank you for your feedback!";
         String body = emailTemplateService.buildMailMessage(surveyResponseId);
         return emailSenderService.sendEmail(from, to, subject, body);
+    }
+
+    public List<MessageResult> getSentEmails() {
+        return emailSenderService.getSentEmails();
     }
 }

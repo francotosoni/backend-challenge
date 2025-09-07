@@ -2,10 +2,13 @@ package com.myhotel.template.services;
 
 import com.myhotel.template.config.EmailSenderProperties;
 import com.myhotel.template.models.MessageResult;
-import com.myhotel.template.projections.EmailTemplateDataProjection;
 import org.springframework.stereotype.Service;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 @Service
 public class EmailSenderService {
@@ -13,6 +16,8 @@ public class EmailSenderService {
     private static final Logger log = LoggerFactory.getLogger(EmailSenderService.class);
 
     private final EmailSenderProperties properties;
+
+    private static final List<MessageResult> sent_emails = new ArrayList<>();
 
     public EmailSenderService(EmailSenderProperties properties, EmailTemplateService emailTemplateService) {
         this.properties = properties;
@@ -33,6 +38,14 @@ public class EmailSenderService {
             throw new RuntimeException("Email sending interrupted", e);
         }
 
-        return new MessageResult(from,subject,to,body);
+        MessageResult result = new MessageResult(from,subject,to,body);
+
+        sent_emails.add(result);
+
+        return result;
+    }
+
+    public List<MessageResult> getSentEmails() {
+        return Collections.unmodifiableList(sent_emails);
     }
 }
