@@ -19,8 +19,7 @@ public class NotificationRunner implements CommandLineRunner {
         Long[] surveyResponseIds = {5L, 13L, 69L, 203L, 205L};
 
         for (Long id : surveyResponseIds) {
-            MessageResult result = surveyNotificationService.notifyGuest(id);
-            System.out.println("Email sent for survey ID: " + id + " -> " + result);
+            surveyNotificationService.notifyGuest(id);
         }
     }
 }
