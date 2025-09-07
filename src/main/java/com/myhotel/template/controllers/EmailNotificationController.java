@@ -24,7 +24,7 @@ public class EmailNotificationController {
         return ResponseEntity.ok(notificationService.notifyGuest(surveyResponseId));
     }
 
-    @GetMapping("/sent")
+    @GetMapping("/")
     public ResponseEntity<List<MessageResult>> getSentEmails() {
         return ResponseEntity.ok(notificationService.getSentEmails());
     }
