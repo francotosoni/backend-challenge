@@ -1,6 +1,8 @@
 package com.myhotel.template.services;
 
 import com.myhotel.template.config.EmailSenderProperties;
+import com.myhotel.template.exceptions.EmailSendingException;
+import com.myhotel.template.exceptions.EmailValidatingException;
 import com.myhotel.template.models.MessageResult;
 import org.springframework.stereotype.Service;
 import org.slf4j.Logger;
@@ -19,12 +21,14 @@ public class EmailSenderService {
 
     private static final List<MessageResult> sent_emails = new ArrayList<>();
 
-    public EmailSenderService(EmailSenderProperties properties, EmailTemplateService emailTemplateService) {
+    public EmailSenderService(EmailSenderProperties properties) {
         this.properties = properties;
     }
 
     public MessageResult sendEmail(String from, String to, String subject, String body) {
-
+        if (from == null || from.isBlank() || to == null || to.isBlank()) {
+            throw new EmailValidatingException("Sender and recipient must not be empty");
+        }
         log.info("Email preview: {}", body);
 
         int timeout = properties.getTimeoutSeconds();
@@ -35,7 +39,7 @@ public class EmailSenderService {
         } catch (InterruptedException e) {
             log.error("Email sending interrupted", e);
             Thread.currentThread().interrupt();
-            throw new RuntimeException("Email sending interrupted", e);
+            throw new EmailSendingException("Email sending interrupted", e);
         }
 
         MessageResult result = new MessageResult(from,subject,to,body);

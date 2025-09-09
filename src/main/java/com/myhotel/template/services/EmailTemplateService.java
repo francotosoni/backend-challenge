@@ -1,5 +1,6 @@
 package com.myhotel.template.services;
 
+import com.myhotel.template.exceptions.EmailValidatingException;
 import com.myhotel.template.projections.EmailTemplateDataProjection;
 import com.myhotel.template.repositories.SurveyResultRepository;
 import org.springframework.stereotype.Service;
@@ -15,7 +16,13 @@ public class EmailTemplateService {
     }
 
     public EmailTemplateDataProjection getTemplateData(Long surveyResponseId) {
-        return surveyResultRepository.findEmailTemplateDataBySurveyResultId(surveyResponseId);
+        EmailTemplateDataProjection templateData = surveyResultRepository.findEmailTemplateDataBySurveyResultId(surveyResponseId);
+
+        if (templateData == null) {
+            throw new EmailValidatingException("No template data found for surveyResponseId " + surveyResponseId);
+        }
+
+        return templateData;
     }
 
     public String getRecipe(Long surveyResponseId) {
