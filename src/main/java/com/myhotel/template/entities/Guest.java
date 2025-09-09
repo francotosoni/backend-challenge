@@ -8,7 +8,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "guest")
+@Table(name = "guests")
 public class Guest {
 
     @Id
@@ -20,6 +20,8 @@ public class Guest {
 
     @Column(name = "email", nullable = false)
     private String email;
+
+    public Guest() {}
 
     public Long getId() {
         return id;
