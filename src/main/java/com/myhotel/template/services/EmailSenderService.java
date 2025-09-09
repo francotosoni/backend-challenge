@@ -1,16 +1,18 @@
 package com.myhotel.template.services;
 
 import com.myhotel.template.config.EmailSenderProperties;
+import com.myhotel.template.entities.Email;
 import com.myhotel.template.exceptions.EmailSendingException;
 import com.myhotel.template.exceptions.EmailValidatingException;
 import com.myhotel.template.models.MessageResult;
+import com.myhotel.template.repositories.EmailRepository;
 import org.springframework.stereotype.Service;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class EmailSenderService {
@@ -18,11 +20,11 @@ public class EmailSenderService {
     private static final Logger log = LoggerFactory.getLogger(EmailSenderService.class);
 
     private final EmailSenderProperties properties;
+    private final EmailRepository emailRepository;
 
-    private static final List<MessageResult> sent_emails = new ArrayList<>();
-
-    public EmailSenderService(EmailSenderProperties properties) {
+    public EmailSenderService(EmailSenderProperties properties, EmailRepository emailRepository) {
         this.properties = properties;
+        this.emailRepository = emailRepository;
     }
 
     public MessageResult sendEmail(String from, String to, String subject, String body) {
@@ -44,12 +46,21 @@ public class EmailSenderService {
 
         MessageResult result = new MessageResult(from,subject,to,body);
 
-        sent_emails.add(result);
+        Email email = new Email(from, to, subject, body);
+        emailRepository.save(email);
 
         return result;
     }
 
     public List<MessageResult> getSentEmails() {
-        return Collections.unmodifiableList(sent_emails);
+        try {
+            return emailRepository.findAll()
+                    .stream()
+                    .map(e -> new MessageResult(e.getSender(), e.getSubject(), e.getRecipient(), e.getBody()))
+                    .collect(Collectors.toList());
+        } catch (Exception e) {
+        log.error("Error fetching sent emails", e);
+        return Collections.emptyList();
+        }
     }
 }

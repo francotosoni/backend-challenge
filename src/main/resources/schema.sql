@@ -18,3 +18,11 @@ CREATE TABLE surveys (
     CONSTRAINT fk_survey_hotel FOREIGN KEY (hotel_id) REFERENCES hotels(id),
     CONSTRAINT fk_survey_guest FOREIGN KEY (guest_id) REFERENCES guests(id)
 );
+
+CREATE TABLE emails (
+   id BIGINT PRIMARY KEY AUTO_INCREMENT,
+   sender VARCHAR(255) NOT NULL,
+   recipient VARCHAR(255) NOT NULL,
+   subject VARCHAR(255),
+   body TEXT
+);
