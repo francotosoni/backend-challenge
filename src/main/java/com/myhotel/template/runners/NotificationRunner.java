@@ -1,7 +1,6 @@
 package com.myhotel.template.runners;
 
 import com.myhotel.template.services.SurveyNotificationService;
-import com.myhotel.template.models.MessageResult;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
