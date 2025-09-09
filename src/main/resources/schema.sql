@@ -5,8 +5,8 @@ CREATE TABLE hotels (
 
 CREATE TABLE guests (
     id BIGINT PRIMARY KEY,
-    name VARCHAR(100),
-    email VARCHAR(100)
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL
 );
 
 CREATE TABLE surveys (
